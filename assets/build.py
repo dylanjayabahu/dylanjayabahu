@@ -62,18 +62,19 @@ MINOR = {
  "radar": ("Human Action Detection Using mmWave Radar", "JCVIS 2024. First author"),
 }
 for mode, ink, dim in (("light", "#1f2328", "#66707b"), ("dark", "#f0f6fc", "#8b949e")):
-    for size, W in (("", 830), ("-phone", 380)):
+    for size, W in (("", 846), ("-phone", 380)):
         wide = not size; n = f"-{mode}{size}"
-        z, lh = (29, 36) if wide else (25, 31)
-        a, y = block(HEAD[0], 0, z, W, z, BIG, lh, ink); b, y = block(HEAD[1], 0, y, W, z, BIG, lh, dim)
-        save("head" + n, W, y - lh + (52 if wide else 40), [a, b], " ".join(HEAD))
+        z, lh = (22, 28) if wide else (22, 28)   # large type
+        t_, tl = (14, 20) if wide else (15, 22)  # small type
+        col = 336                                # second column
+        a, y = block(HEAD[0], 0, 18, W if wide else 330, z, BIG, lh, ink); b, y = block(HEAD[1], 0, y, W, z, BIG, lh, dim)
+        save("head" + n, W, y - lh + (42 if wide else 34), [a, b], " ".join(HEAD))
         for k, (t, d, v) in MAIN.items():
-            z = 29 if wide else 25
-            a, y = block(t, 0, 30, W, z, BIG, 32, ink)
-            x, w, y = (372, W - 372, 26) if wide else (0, W, y + 1)
-            b, y = block(d, x, y, w, 16, TXT, 24, ink); c, y = block(v, x, y + 4, w, 16, TXT, 24, dim)
-            save(k + n, W, y + (10 if wide else 14), [a, b, c], f"{t}. {d} {v}.")
+            a, y = block(t, 0, 20, W, z, BIG, 26, ink)
+            x, w, y = (col, W - col, 18) if wide else (0, W, y)
+            b, y = block(d, x, y, w, t_, TXT, tl, ink); c, y = block(v, x, y + 2, w, t_, TXT, tl, dim)
+            save(k + n, W, y - tl + (32 if wide else 28), [a, b, c], f"{t}. {d} {v}.")
         for k, (t, v) in MINOR.items():
-            a, y = block(t, 0, 20, 352 if wide else W, 16, TXT, 24, ink)
-            b, y2 = block(v, 372 if wide else 0, 20 if wide else y, W, 16, TXT, 24, dim)
-            save(k + n, W, max(y, y2) - 4 + (0 if wide else 10), [a, b], f"{t}. {v}.")
+            a, y = block(t, 0, 14, col - 8 if wide else W, t_, TXT, tl, ink)
+            b, y2 = block(v, col if wide else 0, 14 if wide else y, W, t_, TXT, tl, dim)
+            save(k + n, W, max(y, y2) - tl + (9 if wide else 16), [a, b], f"{t}. {v}.")
